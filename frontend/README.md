@@ -56,6 +56,8 @@ También puedes levantar frontend + backend juntos desde la raíz del repo: `doc
 
 Dev y build usan **Turbopack por defecto** (Next ≥16, sin flag). En Docker sobre Windows, el watcher nativo no recibe los cambios del volumen compartido: los compose dev fijan `WATCHPACK_POLLING=true`, que activa `watchOptions.pollIntervalMs` en `next.config.ts` para que el hot reload funcione.
 
+Diseño actual (aprobado en OpenDesign): sin header, fondo de cuadrícula blanca animada sobre negro OLED, hero tipo terminal, y seguidor de cursor (`components/CursorFollower.tsx`).
+
 ### Producción (standalone)
 
 ```bash

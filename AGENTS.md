@@ -27,7 +27,7 @@ angel-dev/
 │   │   ├── page.tsx           # redirect "/" → "/es"
 │   │   └── [locale]/
 │   │       ├── layout.tsx     # html real: fuentes Geist, Footer, NextIntlClientProvider (sin header)
-│   │       └── page.tsx       # Home: hero + Experience + Projects
+│   │       └── page.tsx       # Home: hero terminal + Experience + Education + Projects
 │   ├── components/            # Experience, Education, Projects, Footer (sin header por diseño)
 │   │   └── ui/                # componentes vendorizados (shadcn/Aceternity): badge, alert, card-hover-effect, etc.
 │   ├── i18n/                  # routing.ts (next-intl), request.ts
@@ -138,9 +138,9 @@ En Infisical, `/frontend` hoy solo trae `NEXT_PUBLIC_API_URL` (la opcional `NEXT
 - Componentes `components/ui/` son código vendorizado estilo Aceternity/shadcn: se pueden leer y adaptar, pero no asumir API upstream.
 - `next.config.ts`: `output: "standalone"` (el script `start` ejecuta `.next/standalone/server.js`). `images.remotePatterns` solo permite `cdn.jsdelivr.net` — otra imagen remota exige añadir el host.
 - Animaciones: importar desde `motion/react` (paquete `motion`), no `framer-motion`.
-- Sin header por diseño (aprobado en OpenDesign): el layout no lleva NavBar ni menú móvil; la página abre en el hero terminal y el fondo es la cuadrícula OLED animada de `globals.css` (`body::before`, `grid-pan`). No reintroducir header/dock sin pedido expreso.
+- Sin header por diseño (aprobado en OpenDesign): el layout no lleva NavBar ni menú móvil; la página abre en el hero terminal y el fondo es la cuadrícula OLED animada de `globals.css` (`body::before`, `grid-pan`). No reintroducir header/dock sin pedido expreso. Seguidor de cursor en `components/CursorFollower.tsx` (bloque terminal con lag que se expande sobre interactivos; desactivado con `prefers-reduced-motion` o puntero grueso).
 - Bundler: **Turbopack por defecto** en dev y build (Next ≥16; sin flags `--webpack`/`--turbopack` en scripts). Verificado 2026-12-16 en Windows 11 + Docker Desktop: el watcher nativo no recibe eventos del bind mount (HMR roto), pero con `watchOptions.pollIntervalMs` (activado solo cuando `WATCHPACK_POLLING=true`, que fijan los compose dev) el cambio se aplica en ~2s. No quitar ese gate ni el env en compose dev. Ojo: correr `next build` dentro del contenedor dev con `NODE_ENV=development` rompe el prerender — el build real va por la imagen builder (sin ese env).
-- **Browser support:** Baseline Widely Available, sin polyfills. Las mejoras progresivas (`@starting-style`, contención `overscroll-behavior` en contenedores no scrolleables) degradan sin romper; no añadir feature-detects salvo que una guía lo exija.
+- **Browser support:** Baseline Widely Available, sin polyfills. Las mejoras progresivas (animaciones CSS con guardas `prefers-reduced-motion`) degradan sin romper; no añadir feature-detects salvo que una guía lo exija.
 - Contenido del sitio (hero, experiencia, educación): vive en `messages/*.json` y debe reflejar el CV (`public/resume/*_2026.pdf`). Al actualizar experiencia: ambos idiomas, paridad de claves y orden cronológico inverso en `Experience.tsx`.
 - `frontend/AGENTS.md` lo genera `next dev` automáticamente (reglas de agentes de Next 16); no editarlo a mano — la fuente de verdad es este archivo.
 

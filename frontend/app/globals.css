@@ -339,33 +339,3 @@ button:focus-visible {
   }
 }
 
-/* Drawer móvil (<dialog> modal en HamburgerSideBar).
-   Sin overscroll-behavior en dialog/backdrop, el scroll se encadena a la
-   página detrás; ::backdrop necesita overflow:hidden para ser contenedor
-   de scroll y obedecerlo. */
-dialog:modal {
-  overscroll-behavior: contain;
-}
-
-dialog.mobile-drawer {
-  transition: transform 300ms ease-in-out;
-}
-
-dialog.mobile-drawer::backdrop {
-  overflow: hidden;
-  overscroll-behavior: contain;
-  background: rgb(0 0 0 / 0.4);
-  backdrop-filter: blur(2px);
-}
-
-@starting-style {
-  dialog.mobile-drawer {
-    transform: translateX(100%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  dialog.mobile-drawer {
-    transition: none;
-  }
-}

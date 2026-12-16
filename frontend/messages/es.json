@@ -35,7 +35,7 @@
     "property_point_1": "Arquitectura modular en React + TypeScript con pruebas E2E en Playwright.",
     "property_point_2": "API REST en Node, Express y MongoDB con filtrado dinámico (Jest / Supertest) y dashboard RBAC con JWT y CRUD.",
     "property_point_3": "Migración a Oracle Cloud + Docker, CI/CD con GitHub Actions y Nginx con SSL: costo de servidor cero.",
-    "dga_company": "DGA",
+    "dga_company": "Dirección General de Aduanas",
     "dga_date": "Mar 2025 – Jun 2025",
     "dga_point_1": "MVP de POS institucional en React 19 + TypeScript + Context API, con facturación.",
     "dga_point_2": "Inventario y ventas en Vue 3 + Pinia, integrando ASP.NET Core con JWT.",
