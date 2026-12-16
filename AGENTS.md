@@ -175,7 +175,7 @@ Verificación mínima tras un cambio: `type-check` del subproyecto tocado + su t
 
 ## CI/CD y despliegue
 
-- `.github/workflows/ci.yml`: en `push` a `master`/`dev` → job `validate` (build backend, luego frontend, Node 20 / pnpm 9) → job `deploy` (`needs: validate`): `master` = producción Vercel, `dev` = preview. Si no pasa `validate`, no hay deploy.
+- `.github/workflows/ci.yml`: en `push` y `pull_request` a `master`/`dev` corren en paralelo `backend` (type-check + Jest + build), `frontend` (lint + type-check + build) y `e2e` (Playwright Chromium con `--with-deps`; Node 20, pnpm 9.15.4 fijado, `--frozen-lockfile` y caché pnpm por lockfile). `deploy` (`needs: [backend, frontend, e2e]`, solo en push) publica en Vercel: `master` = producción, `dev` = preview. Si falla cualquier job, no hay deploy. El ruleset `master` de GitHub exige esos tres checks para mergear (PR requerido, sin aprobaciones); en push a `master` los jobs de test se saltan por condición `if` (ya pasaron en el PR) y solo corre deploy. En CI los e2e no tienen backend real: la sección de proyectos valida estructura/heading y el estado de error es el comportamiento esperado sin API.
 - Secrets GitHub requeridos: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID_FRONTEND`, `VERCEL_PROJECT_ID_BACKEND`.
 - `backend/vercel.json`: build `@vercel/node` sobre `api/index.ts`, rewrite `/(.*)` → `api/index.ts`.
 - `frontend/vercel.json`: solo `devCommand` (`next dev --port $PORT`).

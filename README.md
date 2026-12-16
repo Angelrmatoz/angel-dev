@@ -86,11 +86,11 @@ pnpm run type-check && pnpm run lint && pnpm run test:e2e
 
 El proyecto cuenta con un flujo de trabajo automatizado que garantiza la estabilidad:
 
-1. **Validación**: Cada `push` a `master` o `dev` dispara un build completo de frontend y backend.
+1. **Validación**: Cada `push` o PR contra `master`/`dev` corre en paralelo: backend (type-check, pruebas Jest y build), frontend (lint, type-check y build) y e2e (Playwright).
 2. **Despliegue Inteligente**:
    - **Rama `master`**: Despliegue automático a **Producción** en Vercel.
    - **Rama `dev`**: Despliegue automático a **Preview** en Vercel para pruebas.
-3. **Versatilidad**: El despliegue solo ocurre si el build previo tiene éxito (`deploy needs validate`).
+3. **Versatilidad**: El despliegue solo ocurre si los tres jobs de validación pasan (`deploy needs [backend, frontend, e2e]`).
 4. **Calidad de código**: workflow de Qodana (`.github/workflows/qodana_code_quality.yml`, configuración en `qodana.yaml`).
 
 ## 🛠️ Configuración de Despliegue (GitHub Secrets)
