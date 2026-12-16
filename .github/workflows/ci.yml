@@ -94,7 +94,8 @@ jobs:
   e2e:
     name: E2E (Playwright)
     if: github.event_name == 'pull_request' || github.ref_name == 'dev'
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.58 no soporta instalar deps en ubuntu-26.04 (latest actual)
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:
       run:
