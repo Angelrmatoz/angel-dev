@@ -1,53 +1,66 @@
 {
   "HomePage": {
     "title": "Ángel Matos",
-    "badge": "Fullstack Web Developer",
-    "hello": "Hello, I'm",
-    "role": "Full-Stack Web & Mobile Developer",
-    "description_1": "I help businesses transform complex ideas into scalable, high-performance digital products. As a Full-Stack Developer, I specialize in crafting exceptional user experiences with React (Next.js/Vite) and React Native for web and mobile platforms.",
-    "description_2": "I build robust and secure backend architectures. I design efficient APIs (REST/GraphQL) using modern environments like Node.js (Express) and enterprise ecosystems like Java with Spring Boot, backed by databases like PostgreSQL and MongoDB.",
-    "description_3": "I ensure the quality and reliability of every delivery through automated testing (Jest, Supertest, Playwright, JUnit) and CI/CD implementation with GitHub Actions, Docker, and Azure. My goal is to write clean, maintainable code that is ready to scale in the cloud."
-  },
-  "NavBar": {
-    "home": "Home",
-    "experience": "Experience",
-    "projects": "Projects",
-    "contact": "Contact"
+    "badge": "Full Stack Developer · Santo Domingo, Dominican Republic",
+    "role": "React · TypeScript · Java · C#",
+    "description_1": "Full Stack Developer with over a year of experience, focused on frontend with React and TypeScript. I build modular interfaces, admin panels, and REST APIs for enterprise applications. Bilingual: native Spanish, English B2.",
+    "fact_now_label": "Now",
+    "fact_now": "<strong>Solvex Dominicana</strong> (Claro Dominicana projects) — since Sep 2026",
+    "fact_langs_label": "Languages",
+    "fact_langs": "Bilingual: <strong>native Spanish</strong> · <strong>English B2</strong>",
+    "cv_cta": "Download CV",
+    "cv_aria": "Download Ángel Matos CV",
+    "cv_filename": "Angel_Matos_CV_FullStack_2026 (English).pdf",
+    "photo_alt": "Ángel Matos",
+    "social_github_aria": "Ángel Matos on GitHub",
+    "social_linkedin_aria": "Ángel Matos on LinkedIn",
+    "social_instagram_aria": "Ángel Matos on Instagram",
+    "social_x_aria": "Ángel Matos on X (formerly Twitter)",
+    "term_whoami_prefix": "angel-matos —",
+    "term_role": "full stack developer",
+    "term_location": "santo domingo, d.r. — native es · en b2"
   },
   "Experience": {
     "title": "Experience",
-    "timeline_title": "Professional Experience",
-    "timeline_description": "A summary of my career and the projects I've worked on.",
-    "dga_role": "Frontend Developer (DGA)",
-    "dga_date": "March 2025 – June 2025",
-    "dga_desc_1": "Development of modern web and mobile applications using the latest technologies in the JavaScript ecosystem.",
-    "dga_desc_2": "Focus on creating intuitive interfaces, clean code, and scalable solutions that transform ideas into impactful digital products.",
+    "eyebrow": "Career path",
+    "lead": "Three real environments: enterprise telecom, real-estate product, and public sector. What was built, no frills.",
+    "solvex_company": "Solvex Dominicana",
+    "solvex_for": "(Claro Dominicana projects)",
+    "solvex_date": "Sep 2026 – Present",
+    "solvex_point_1": "11 improvements to the Claro Events Portal (Java 21, Spring Boot, Angular, TypeScript, SCSS); payments with idempotency and anti-duplicate retries, covered by JUnit and Jest tests.",
+    "solvex_point_2": "Hardening of CSP, Swagger, and dependencies; deployment with Docker from Nexus to OpenShift.",
+    "solvex_point_3": "Providers Portal in Vue 3 + Vite and SOAP RNC validation in C# / ASP.NET Core.",
     "property_role": "Property Group",
-    "property_date": "June 2025 – June 2026",
-    "property_desc": "Development of modular frontend architecture using <b>React and TypeScript</b>. Designed and implemented administrative dashboard with <b>RBAC (JWT)</b>, RESTful API with <b>Node.js, Express, and MongoDB</b>, infrastructure optimization in <b>Oracle Cloud and Docker</b>, and CI/CD deployment automation with <b>GitHub Actions and Nginx (SSL)</b>.",
-    "outlier_role": "Outlier AI",
-    "outlier_date": "June 2024 – January 2025",
-    "outlier_desc": "Auditing and optimization of technical solutions in <b>JavaScript</b> for large language models (LLMs). Identification of logical bugs, correction of hallucinations, and rewriting code under <b>Clean Code</b> standards. Documentation of acceptance criteria for model <b>fine-tuning</b>.",
-    "website": "Website",
-    "repo": "Repository"
-  },
-  "HeroAside": {
-    "alt": "Ángel Matos"
-  },
-  "DockMenu": {
-    "whatsapp_message": "Hello Ángel, I saw your portfolio and I'm interested in your work.",
-    "cv_title": "CV",
-    "cv_filename": "Angel_Matos_CV_FullStack_2026 (English).pdf"
+    "property_date": "Jun 2025 – Jun 2026",
+    "property_point_1": "Modular architecture in React + TypeScript with E2E tests in Playwright.",
+    "property_point_2": "REST API in Node, Express, and MongoDB with dynamic filtering (Jest / Supertest) and an RBAC dashboard with JWT and CRUD.",
+    "property_point_3": "Migration to Oracle Cloud + Docker, CI/CD with GitHub Actions and Nginx with SSL: zero server cost.",
+    "dga_company": "Dirección General de Aduanas",
+    "dga_date": "Mar 2025 – Jun 2025",
+    "dga_point_1": "Institutional POS MVP frontend in React 19 + TypeScript + Context API, including billing.",
+    "dga_point_2": "Inventory and sales module in Vue 3 + Pinia, integrating ASP.NET Core with JWT.",
+    "education_title": "Education",
+    "education_eyebrow": "Background",
+    "education_lead": "The technical foundation behind the journey above.",
+    "education_role": "Instituto Tecnológico de Las Américas (ITLA)",
+    "education_desc": "Software Development Technologist · La Caleta, Boca Chica",
+    "education_date": "2021 – 2025",
+    "education_status": "Graduated"
   },
   "Projects": {
-    "title": "Recent Projects",
+    "title": "GitHub Projects",
+    "eyebrow": "Open source",
+    "lead": "Six real projects, three featured. Every card links to its repository.",
+    "featured": "Featured",
     "no_description": "No description available.",
-    "connection_problem": "Connection Problem",
-    "unknown_error": "Unknown error connecting to the server"
+    "loading": "Loading projects…",
+    "error_title": "We couldn't load the projects",
+    "error_desc": "Check your connection and try again. Your local data is safe.",
+    "retry": "Retry",
+    "github_aria": "View {name} on GitHub",
+    "demo_aria": "View {name} demo"
   },
   "Footer": {
-    "designed_with": "Designed with <tech></tech>.",
-    "conjunction": "and",
-    "rights": "© {year} Ángel Matos. All rights reserved."
+    "rights": "© {year} Ángel Matos"
   }
 }

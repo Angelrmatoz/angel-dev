@@ -1,10 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../globals.css";
-import { BackgroundGradientAnimation } from "@/components/ui/background-gradient-animation";
-import NavBar from "@/components/NavBar";
-import { HamburgerSideBar } from "@/components/HamburgerSideBar";
 import Footer from "@/components/Footer";
+import { CursorFollower } from "@/components/CursorFollower";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -30,7 +28,7 @@ export async function generateMetadata({
 
   return {
     title: t("title"),
-    description: t("role"),
+    description: t("description_1"),
     icons: {
       icon: "/icons/icon.svg",
     },
@@ -71,19 +69,13 @@ export default async function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased h-full`}
       >
         <NextIntlClientProvider messages={messages}>
-          <BackgroundGradientAnimation
-            containerClassName="min-h-screen w-full flex flex-col overflow-x-hidden"
-            className="flex-1 flex flex-col"
-          >
-            <header>
-              <NavBar />
-              <HamburgerSideBar />
-            </header>
-            <main className="flex-1 flex flex-col w-full relative pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+          <div className="flex min-h-dvh w-full flex-col overflow-x-hidden">
+            <main className="relative z-10 flex w-full flex-1 flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
               {children}
             </main>
             <Footer />
-          </BackgroundGradientAnimation>
+          </div>
+          <CursorFollower />
         </NextIntlClientProvider>
       </body>
     </html>

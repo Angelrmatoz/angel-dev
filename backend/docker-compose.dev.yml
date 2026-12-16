@@ -1,3 +1,4 @@
+# Desarrollo — solo backend, con bind mount y hot reload. Requiere .env (ver .env.template).
 services:
   backend:
     image: backend-dev:latest
@@ -6,19 +7,19 @@ services:
       context: .
       dockerfile: Dockerfile
       target: development
+    init: true
     ports:
-      - "${PORT:-3001}:${PORT:-3001}"
+      - "127.0.0.1:${PORT:-3001}:${PORT:-3001}"
     volumes:
-      - .:/app:rw
+      - .:/app
       - backend_dev_node_modules:/app/node_modules
       - backend_dev_pnpm:/pnpm
     env_file:
       - .env
     environment:
-      - NODE_ENV=development
-      - CI=true
-    # Comando simplificado sin problemas de permisos
-    command: sh -c "pnpm config set store-dir /pnpm/store && pnpm install && pnpm run dev"
+      NODE_ENV: development
+      PORT: ${PORT:-3001}
+    command: sh -c "pnpm install --frozen-lockfile && pnpm run dev"
 
 volumes:
   backend_dev_node_modules:

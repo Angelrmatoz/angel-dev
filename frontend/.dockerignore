@@ -15,9 +15,7 @@ dist
 .idea
 
 # Environment and secrets
-.env
-.env.local
-.env.*.local
+.env*
 
 # System files
 .DS_Store
@@ -35,3 +33,4 @@ coverage
 
 # Others
 .pnp.*
+.vercel

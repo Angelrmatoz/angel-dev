@@ -8,7 +8,8 @@ import { parse as urlParse } from "url";
 const server = new ApolloServer({
   typeDefs,
   resolvers,
-  introspection: true, // Permitimos introspección para que funcione Apollo Sandbox
+  // Introspección solo fuera de producción (Apollo Sandbox es herramienta dev)
+  introspection: process.env.NODE_ENV !== "production",
 });
 
 let serverStarted = false;
@@ -34,11 +35,8 @@ export default async function handler(req: any, res: any) {
     res.setHeader("Access-Control-Allow-Origin", origin || "*");
   }
 
-  res.setHeader("Access-Control-Allow-Credentials", "true");
-  res.setHeader(
-    "Access-Control-Allow-Methods",
-    "GET,OPTIONS,PATCH,DELETE,POST,PUT",
-  );
+  // Sin credenciales ambientales (sin cookies/sesión): no se emite Allow-Credentials
+  res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
   res.setHeader(
     "Access-Control-Allow-Headers",
     "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization",
@@ -101,7 +99,8 @@ export default async function handler(req: any, res: any) {
       res.end();
     }
   } catch (error: any) {
-    console.error("Apollo execution error:", error);
-    res.status(500).json({ errors: [{ message: error.message }] });
+    // No devolver el mensaje crudo (puede traer internals de upstream)
+    console.error("Apollo execution error:", error?.message ?? "unknown");
+    res.status(500).json({ errors: [{ message: "Internal server error" }] });
   }
 }

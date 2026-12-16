@@ -1,5 +1,6 @@
+# Desarrollo — solo frontend, con bind mount y hot reload.
+# NEXT_PUBLIC_API_URL se lee de frontend/.env en tiempo de desarrollo.
 services:
-
   frontend:
     image: frontend-dev:latest
     container_name: frontend-dev-container
@@ -7,30 +8,22 @@ services:
       context: .
       dockerfile: Dockerfile
       target: dev
-
+    init: true
     volumes:
-      - ./:/app:rw
+      - .:/app
       - frontend_dev_node_modules:/app/node_modules
       - frontend_dev_next:/app/.next
       - frontend_dev_pnpm:/pnpm
-
     ports:
-      - "3000:3000"
-
+      - "127.0.0.1:3000:3000"
     environment:
-      - NODE_ENV=development
-      - HOST=0.0.0.0
-      - PORT=3000
-      - CI=true
-      - WATCHPACK_POLLING=true
-      - CHOKIDAR_USEPOLLING=true
-      - CHOKIDAR_INTERVAL=200
-
-    # Instalación y arranque en modo dev
-    command: sh -c "pnpm config set store-dir /pnpm/store && pnpm install && pnpm run dev"
+      NODE_ENV: development
+      # Activa watchOptions.pollIntervalMs en next.config.ts: sin polling,
+      # el watcher de Turbopack no recibe eventos del bind mount en Windows.
+      WATCHPACK_POLLING: "true"
+    command: sh -c "pnpm install --frozen-lockfile && pnpm run dev"
 
 volumes:
   frontend_dev_node_modules:
   frontend_dev_next:
   frontend_dev_pnpm:
-
