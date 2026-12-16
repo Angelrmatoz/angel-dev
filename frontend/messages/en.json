@@ -2,56 +2,65 @@
   "HomePage": {
     "title": "Ángel Matos",
     "badge": "Full Stack Developer · Santo Domingo, Dominican Republic",
-    "hello": "Hello, I'm",
     "role": "React · TypeScript · Java · C#",
     "description_1": "Full Stack Developer with over a year of experience, focused on frontend with React and TypeScript. I build modular interfaces, admin panels, and REST APIs for enterprise applications. Bilingual: native Spanish, English B2.",
-    "description_2": "I integrate enterprise ecosystems with Java (Spring Boot) and C# (ASP.NET Core), including SOAP services, on top of Node.js and Express for REST APIs. I work with PostgreSQL, MongoDB, Oracle Database, and SQL Server.",
-    "description_3": "I ensure quality with automated testing (JUnit, Jest, Supertest, Playwright) and deployments via CI/CD (GitHub Actions, Docker, OpenShift), plus application and container security hardening. Clean, maintainable code ready to scale."
-  },
-  "NavBar": {
-    "home": "Home",
-    "experience": "Experience",
-    "projects": "Projects",
-    "contact": "Contact"
+    "fact_now_label": "Now",
+    "fact_now": "<strong>Solvex Dominicana</strong> (Claro Dominicana projects) — since Sep 2026",
+    "fact_langs_label": "Languages",
+    "fact_langs": "Bilingual: <strong>native Spanish</strong> · <strong>English B2</strong>",
+    "cv_cta": "Download CV",
+    "cv_aria": "Download Ángel Matos CV",
+    "cv_filename": "Angel_Matos_CV_FullStack_2026 (English).pdf",
+    "photo_alt": "Ángel Matos",
+    "social_github_aria": "Ángel Matos on GitHub",
+    "social_linkedin_aria": "Ángel Matos on LinkedIn",
+    "social_instagram_aria": "Ángel Matos on Instagram",
+    "social_x_aria": "Ángel Matos on X (formerly Twitter)",
+    "term_whoami_prefix": "angel-matos —",
+    "term_role": "full stack developer",
+    "term_location": "santo domingo, d.r. — native es · en b2"
   },
   "Experience": {
     "title": "Experience",
-    "timeline_title": "Professional Experience",
-    "timeline_description": "A summary of my career and the projects I've worked on.",
-    "solvex_role": "Full Stack Developer — Solvex Dominicana (Claro Dominicana projects)",
-    "solvex_date": "September 2026 – Present",
-    "solvex_desc": "Autonomously implemented <b>11 functional improvements</b> on the public portal and admin panel of the <b>Claro Events Portal</b> with <b>Java 21, Spring Boot, Angular, TypeScript, and SCSS</b>. Fixed the payment confirmation flow with <b>idempotency and controlled retries</b> to prevent duplicate charges and registrations, with tests in <b>JUnit and Jest</b>. Hardened security with <b>CSP</b>, restricted <b>Swagger</b> access, and updated dependencies, and patched <b>Docker</b> images from Nexus for deployment on <b>OpenShift</b>. On the <b>Providers Portal</b> I fixed the UI with <b>Vue 3 and Vite</b> and adjusted the <b>SOAP</b> integration in <b>C# / ASP.NET Core</b> to validate providers' tax IDs (RNC).",
-    "dga_role": "Frontend Developer (DGA)",
-    "dga_date": "March 2025 – June 2025",
-    "dga_desc_1": "Co-developed the frontend of an <b>institutional POS MVP</b> with <b>React 19, TypeScript, and Context API</b>, including the <b>billing</b> module.",
-    "dga_desc_2": "Built the <b>inventory and sales</b> module with <b>Vue.js 3 and Pinia</b>, integrating <b>ASP.NET Core</b> services with sessions and <b>JWT</b>.",
+    "eyebrow": "Career path",
+    "lead": "Three real environments: enterprise telecom, real-estate product, and public sector. What was built, no frills.",
+    "solvex_company": "Solvex Dominicana",
+    "solvex_for": "(Claro Dominicana projects)",
+    "solvex_date": "Sep 2026 – Present",
+    "solvex_point_1": "11 improvements to the Claro Events Portal (Java 21, Spring Boot, Angular, TypeScript, SCSS); payments with idempotency and anti-duplicate retries, covered by JUnit and Jest tests.",
+    "solvex_point_2": "Hardening of CSP, Swagger, and dependencies; deployment with Docker from Nexus to OpenShift.",
+    "solvex_point_3": "Providers Portal in Vue 3 + Vite and SOAP RNC validation in C# / ASP.NET Core.",
     "property_role": "Property Group",
-    "property_date": "June 2025 – June 2026",
-    "property_desc": "Autonomously designed the modular frontend architecture with <b>React and TypeScript</b>, validating its stability with <b>E2E tests in Playwright</b>. Built a <b>REST API</b> with <b>dynamic filtering</b> on <b>Node.js, Express, and MongoDB</b>, covered with unit and integration tests (<b>Jest, Supertest</b>). Developed an admin dashboard with <b>RBAC (JWT)</b> and a full property CRUD cycle. Migrated the infrastructure to <b>Oracle Cloud with Docker</b> and automated CI/CD with <b>GitHub Actions and Nginx (SSL)</b>, reducing server costs to zero.",
+    "property_date": "Jun 2025 – Jun 2026",
+    "property_point_1": "Modular architecture in React + TypeScript with E2E tests in Playwright.",
+    "property_point_2": "REST API in Node, Express, and MongoDB with dynamic filtering (Jest / Supertest) and an RBAC dashboard with JWT and CRUD.",
+    "property_point_3": "Migration to Oracle Cloud + Docker, CI/CD with GitHub Actions and Nginx with SSL: zero server cost.",
+    "dga_company": "DGA",
+    "dga_date": "Mar 2025 – Jun 2025",
+    "dga_point_1": "Institutional POS MVP frontend in React 19 + TypeScript + Context API, including billing.",
+    "dga_point_2": "Inventory and sales module in Vue 3 + Pinia, integrating ASP.NET Core with JWT.",
     "education_title": "Education",
+    "education_eyebrow": "Background",
+    "education_lead": "The technical foundation behind the journey above.",
     "education_role": "Instituto Tecnológico de Las Américas (ITLA)",
-    "education_date": "2021 – 2025 · Graduated",
-    "education_desc": "Software Development Technologist. La Caleta, Boca Chica.",
-    "website": "Website",
-    "repo": "Repository"
-  },
-  "HeroAside": {
-    "alt": "Ángel Matos"
-  },
-  "DockMenu": {
-    "whatsapp_message": "Hello Ángel, I saw your portfolio and I'm interested in your work.",
-    "cv_title": "CV",
-    "cv_filename": "Angel_Matos_CV_FullStack_2026 (English).pdf"
+    "education_desc": "Software Development Technologist · La Caleta, Boca Chica",
+    "education_date": "2021 – 2025",
+    "education_status": "Graduated"
   },
   "Projects": {
-    "title": "Recent Projects",
+    "title": "GitHub Projects",
+    "eyebrow": "Open source",
+    "lead": "Six real projects, three featured. Every card links to its repository.",
+    "featured": "Featured",
     "no_description": "No description available.",
-    "connection_problem": "Connection Problem",
-    "unknown_error": "Unknown error connecting to the server"
+    "loading": "Loading projects…",
+    "error_title": "We couldn't load the projects",
+    "error_desc": "Check your connection and try again. Your local data is safe.",
+    "retry": "Retry",
+    "github_aria": "View {name} on GitHub",
+    "demo_aria": "View {name} demo"
   },
   "Footer": {
-    "designed_with": "Designed with <tech></tech>.",
-    "conjunction": "and",
-    "rights": "© {year} Ángel Matos. All rights reserved."
+    "rights": "© {year} Ángel Matos"
   }
 }

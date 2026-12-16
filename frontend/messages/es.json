@@ -2,56 +2,65 @@
   "HomePage": {
     "title": "Ángel Matos",
     "badge": "Desarrollador Full Stack · Santo Domingo, R.D.",
-    "hello": "Hola, soy",
     "role": "React · TypeScript · Java · C#",
     "description_1": "Desarrollador Full Stack con más de un año de experiencia, enfocado en frontend con React y TypeScript. Desarrollo interfaces modulares, paneles administrativos y APIs REST para aplicaciones empresariales. Bilingüe: español nativo, inglés B2.",
-    "description_2": "Integro ecosistemas empresariales con Java (Spring Boot) y C# (ASP.NET Core), incluyendo servicios SOAP, sobre Node.js y Express para APIs REST. Trabajo con bases de datos como PostgreSQL, MongoDB, Oracle Database y SQL Server.",
-    "description_3": "Aseguro la calidad con pruebas automatizadas (JUnit, Jest, Supertest, Playwright) y despliegues con CI/CD (GitHub Actions, Docker, OpenShift), además del hardening de seguridad de aplicaciones y contenedores. Código limpio, mantenible y listo para escalar."
-  },
-  "NavBar": {
-    "home": "Inicio",
-    "experience": "Experiencia",
-    "projects": "Proyectos",
-    "contact": "Contacto"
+    "fact_now_label": "Ahora",
+    "fact_now": "<strong>Solvex Dominicana</strong> (proyectos Claro Dominicana) — desde Sep 2026",
+    "fact_langs_label": "Idiomas",
+    "fact_langs": "Bilingüe: <strong>español nativo</strong> · <strong>inglés B2</strong>",
+    "cv_cta": "Descargar CV",
+    "cv_aria": "Descargar CV de Ángel Matos",
+    "cv_filename": "Angel_Matos_CV_FullStack_2026.pdf",
+    "photo_alt": "Ángel Matos",
+    "social_github_aria": "GitHub de Ángel Matos",
+    "social_linkedin_aria": "LinkedIn de Ángel Matos",
+    "social_instagram_aria": "Instagram de Ángel Matos",
+    "social_x_aria": "X (antes Twitter) de Ángel Matos",
+    "term_whoami_prefix": "angel-matos —",
+    "term_role": "desarrollador full stack",
+    "term_location": "santo domingo, r.d. — es nativo · en b2"
   },
   "Experience": {
     "title": "Experiencia",
-    "timeline_title": "Experiencia Profesional",
-    "timeline_description": "Un resumen de mi trayectoria y los proyectos en los que he trabajado.",
-    "solvex_role": "Desarrollador Full Stack — Solvex Dominicana (Claro Dominicana)",
-    "solvex_date": "Septiembre 2026 – Presente",
-    "solvex_desc": "Implementación autónoma de <b>11 mejoras funcionales</b> en el portal público y el panel administrativo del <b>Portal de Eventos Claro</b> con <b>Java 21, Spring Boot, Angular, TypeScript y SCSS</b>. Corregí el flujo de confirmación de pagos con <b>idempotencia y reintentos controlados</b> para evitar cobros e inscripciones duplicados, con pruebas en <b>JUnit y Jest</b>. Reforcé la seguridad con <b>CSP</b>, restricción de acceso a <b>Swagger</b> y actualización de dependencias, y parcheé imágenes <b>Docker</b> de Nexus para su despliegue en <b>OpenShift</b>. En el <b>Portal de Proveedores</b> corregí la interfaz con <b>Vue 3 y Vite</b> y ajusté la integración <b>SOAP</b> en <b>C# / ASP.NET Core</b> para validar el RNC de los proveedores.",
-    "dga_role": "Desarrollador Frontend (DGA)",
-    "dga_date": "Marzo 2025 – Junio 2025",
-    "dga_desc_1": "Co-desarrollé el frontend del <b>MVP de un POS institucional</b> con <b>React 19, TypeScript y Context API</b>, incluyendo el módulo de <b>facturación</b>.",
-    "dga_desc_2": "Desarrollé el módulo de <b>inventario y ventas</b> con <b>Vue.js 3 y Pinia</b>, integrando servicios en <b>ASP.NET Core</b> con sesiones y <b>JWT</b>.",
+    "eyebrow": "Trayectoria",
+    "lead": "Tres entornos reales: telecomunicaciones empresariales, producto inmobiliario y sector público. Lo construido, sin adornos.",
+    "solvex_company": "Solvex Dominicana",
+    "solvex_for": "(proyectos Claro Dominicana)",
+    "solvex_date": "Sep 2026 – Presente",
+    "solvex_point_1": "11 mejoras en el Portal de Eventos Claro (Java 21, Spring Boot, Angular, TypeScript, SCSS); pagos con idempotencia y reintentos anti-duplicados, cubiertos con pruebas JUnit y Jest.",
+    "solvex_point_2": "Hardening de CSP, Swagger y dependencias; despliegue con Docker de Nexus a OpenShift.",
+    "solvex_point_3": "Portal de Proveedores en Vue 3 + Vite y validación SOAP de RNC en C# / ASP.NET Core.",
     "property_role": "Property Group",
-    "property_date": "Junio 2025 – Junio 2026",
-    "property_desc": "Diseñé de forma autónoma la arquitectura modular frontend con <b>React y TypeScript</b>, validando su estabilidad con <b>pruebas E2E en Playwright</b>. Construí una <b>API REST</b> con <b>sistema dinámico de filtrado</b> en <b>Node.js, Express y MongoDB</b>, cubierta con pruebas unitarias y de integración (<b>Jest, Supertest</b>). Desarrollé un dashboard administrativo con <b>RBAC (JWT)</b> y ciclo CRUD de propiedades. Migré la infraestructura a <b>Oracle Cloud con Docker</b> y automatizé el CI/CD con <b>GitHub Actions y Nginx (SSL)</b>, reduciendo a cero los costos de servidor.",
+    "property_date": "Jun 2025 – Jun 2026",
+    "property_point_1": "Arquitectura modular en React + TypeScript con pruebas E2E en Playwright.",
+    "property_point_2": "API REST en Node, Express y MongoDB con filtrado dinámico (Jest / Supertest) y dashboard RBAC con JWT y CRUD.",
+    "property_point_3": "Migración a Oracle Cloud + Docker, CI/CD con GitHub Actions y Nginx con SSL: costo de servidor cero.",
+    "dga_company": "DGA",
+    "dga_date": "Mar 2025 – Jun 2025",
+    "dga_point_1": "MVP de POS institucional en React 19 + TypeScript + Context API, con facturación.",
+    "dga_point_2": "Inventario y ventas en Vue 3 + Pinia, integrando ASP.NET Core con JWT.",
     "education_title": "Educación",
+    "education_eyebrow": "Formación",
+    "education_lead": "La base técnica detrás de la trayectoria anterior.",
     "education_role": "Instituto Tecnológico de Las Américas (ITLA)",
-    "education_date": "2021 – 2025 · Graduado",
-    "education_desc": "Tecnólogo en Desarrollo de Software. La Caleta, Boca Chica.",
-    "website": "Sitio Web",
-    "repo": "Repositorio"
-  },
-  "HeroAside": {
-    "alt": "Ángel Matos"
-  },
-  "DockMenu": {
-    "whatsapp_message": "Hola Ángel, vi tu portafolio y me interesa tu trabajo.",
-    "cv_title": "CV",
-    "cv_filename": "Angel_Matos_CV_FullStack_2026.pdf"
+    "education_desc": "Tecnólogo en Desarrollo de Software · La Caleta, Boca Chica",
+    "education_date": "2021 – 2025",
+    "education_status": "Graduado"
   },
   "Projects": {
-    "title": "Proyectos Recientes",
+    "title": "Proyectos en GitHub",
+    "eyebrow": "Código abierto",
+    "lead": "Seis proyectos reales, tres destacados. Cada tarjeta enlaza a su repositorio.",
+    "featured": "Destacado",
     "no_description": "Sin descripción disponible.",
-    "connection_problem": "Problema de conexión",
-    "unknown_error": "Error desconocido al conectar con el servidor"
+    "loading": "Cargando proyectos…",
+    "error_title": "No pudimos cargar los proyectos",
+    "error_desc": "Revisa tu conexión e inténtalo de nuevo. Tus datos locales están a salvo.",
+    "retry": "Reintentar",
+    "github_aria": "Ver {name} en GitHub",
+    "demo_aria": "Ver demo de {name}"
   },
   "Footer": {
-    "designed_with": "Diseñada con <tech></tech>.",
-    "conjunction": "y",
-    "rights": "© {year} Ángel Matos. Todos los derechos reservados."
+    "rights": "© {year} Ángel Matos"
   }
 }

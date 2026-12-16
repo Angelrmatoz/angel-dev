@@ -1,15 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { HoverEffect, HoverItem } from "@/components/ui/card-hover-effect";
-import {
-  IconBrandGithub,
-  IconExternalLink,
-  IconStar,
-} from "@tabler/icons-react";
-import { Badge } from "@/components/ui/badge";
-import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
-import LoaderOneDemo from "@/components/ui/loader/index";
+import React, { useCallback, useEffect, useState } from "react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 interface Repo {
@@ -21,185 +13,196 @@ interface Repo {
   homepageUrl?: string | null;
 }
 
+const FEATURED_REPOS = new Set(["lexrd-app", "JobFinder-AI", "cover-rd"]);
+
 export const Projects = () => {
   const t = useTranslations("Projects");
   const [repos, setRepos] = useState<Repo[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(false);
+
+  const loadRepos = useCallback(async () => {
+    setLoading(true);
+    setError(false);
+    try {
+      const query = `query Pinned($username: String!) { pinnedRepos(username: $username) { name description url stargazerCount primaryLanguage { name } homepageUrl } }`;
+      const variables = { username: "Angelrmatoz" };
+
+      // Lógica de conexión con fallback (Si local falla, usa Vercel)
+      const localUrl =
+        process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+      const vercelUrl = process.env.NEXT_PUBLIC_API_VERCEL_URL;
+      const isLocalHost =
+        typeof window !== "undefined" &&
+        (window.location.hostname === "localhost" ||
+          window.location.hostname === "127.0.0.1");
+
+      const fetchData = async (url: string) => {
+        return await fetch(`${url.replace(/\/$/, "")}/`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query, variables }),
+        });
+      };
+
+      let res;
+      // Solo intentamos localUrl si estamos en local o si no apunta a localhost
+      const shouldTryLocal = isLocalHost || !localUrl.includes("localhost");
+
+      if (shouldTryLocal) {
+        try {
+          res = await fetchData(localUrl);
+        } catch {
+          // Si el local no responde, usamos el de Vercel si es diferente
+          if (vercelUrl && localUrl !== vercelUrl) {
+            res = await fetchData(vercelUrl);
+          } else {
+            throw new Error("No API URL available");
+          }
+        }
+      } else if (vercelUrl) {
+        res = await fetchData(vercelUrl);
+      } else {
+        throw new Error("No API URL available");
+      }
+
+      if (!res.ok) {
+        throw new Error(`Network error: ${res.status} ${res.statusText}`);
+      }
+
+      const json = await res.json();
+      if (json.errors) {
+        throw new Error("GraphQL errors");
+      }
+
+      const data = json.data?.pinnedRepos ?? [];
+      setRepos(data);
+    } catch (err: unknown) {
+      console.error("Error fetching pinned repos:", err);
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    const fetchRepos = async () => {
-      try {
-        setError(null);
-        const query = `query Pinned($username: String!) { pinnedRepos(username: $username) { name description url stargazerCount primaryLanguage { name } homepageUrl } }`;
-        const variables = { username: "Angelrmatoz" };
-
-        // Lógica de conexión con fallback (Si local falla, usa Vercel)
-        const localUrl =
-          process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
-        const vercelUrl = process.env.NEXT_PUBLIC_API_VERCEL_URL;
-        const isLocalHost =
-          typeof window !== "undefined" &&
-          (window.location.hostname === "localhost" ||
-            window.location.hostname === "127.0.0.1");
-
-        const fetchData = async (url: string) => {
-          return await fetch(`${url.replace(/\/$/, "")}/`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ query, variables }),
-          });
-        };
-
-        let res;
-        // Solo intentamos localUrl si estamos en local o si no apunta a localhost
-        const shouldTryLocal = isLocalHost || !localUrl.includes("localhost");
-
-        if (shouldTryLocal) {
-          try {
-            res = await fetchData(localUrl);
-          } catch {
-            // Si el local no responde, usamos el de Vercel si es diferente
-            if (vercelUrl && localUrl !== vercelUrl) {
-              res = await fetchData(vercelUrl);
-            } else {
-              throw new Error("No API URL available");
-            }
-          }
-        } else if (vercelUrl) {
-          res = await fetchData(vercelUrl);
-        } else {
-          throw new Error("No API URL available");
-        }
-
-        if (!res.ok) {
-          throw new Error(`Network error: ${res.status} ${res.statusText}`);
-        }
-
-        const json = await res.json();
-        if (json.errors) {
-          const errArray: unknown[] = Array.isArray(json.errors)
-            ? json.errors
-            : [json.errors];
-          const msg = errArray
-            .map((e: unknown) => {
-              if (typeof e === "string") return e;
-              if (e && typeof e === "object") {
-                const m = (e as Record<string, unknown>)["message"];
-                if (typeof m === "string") return m;
-              }
-              try {
-                return JSON.stringify(e);
-              } catch {
-                return String(e);
-              }
-            })
-            .join("; ");
-          throw new Error(msg);
-        }
-
-        const data = json.data?.pinnedRepos ?? [];
-        setRepos(data);
-      } catch (err: unknown) {
-        console.error("Error fetching pinned repos:", err);
-        let message = t("unknown_error");
-        if (typeof err === "string") message = err;
-        else if (err && typeof err === "object") {
-          const m = (err as Record<string, unknown>)["message"];
-          if (typeof m === "string") message = m;
-        }
-        setError(message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchRepos();
-  }, [t]);
-
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center py-20">
-        <LoaderOneDemo />
-      </div>
-    );
-  }
-
-  const items: HoverItem[] = repos.map((r) => ({
-    title: r.name,
-    description: r.description || "",
-    link: r.url || "",
-    payload: r,
-  }));
+    loadRepos();
+  }, [loadRepos]);
 
   return (
-    <div className="w-full py-12 md:py-20 lg:py-32 scroll-mt-20" id="projects">
-      <h2 className="text-3xl md:text-5xl font-bold text-center text-white mb-10 md:mb-16 lg:mb-20">
-        {t("title")}
-      </h2>
-      <div className="max-w-7xl mx-auto px-4">
-        {error ? (
-          <Alert variant="destructive">
-            <AlertTitle>{t("connection_problem")}</AlertTitle>
-            <AlertDescription>
-              <p>{error}</p>
-            </AlertDescription>
-          </Alert>
+    <section id="projects" className="scroll-mt-20 border-b border-white/12" aria-labelledby="titulo-proyectos">
+      <div className="mx-auto w-full max-w-[1160px] px-5 py-16 md:px-8 md:py-24">
+        <p className="mb-3.5 font-mono text-xs tracking-[0.14em] text-[#8a8a8a] uppercase">
+          <span className="text-[#ededed]">03</span> — {t("eyebrow")}
+        </p>
+        <h2
+          id="titulo-proyectos"
+          className="mb-3.5 text-[clamp(32px,4.2vw,46px)] leading-[1.12] font-semibold tracking-[-0.03em] text-[#ededed]"
+        >
+          {t("title")}
+        </h2>
+        <p className="mb-[52px] max-w-[620px] text-[16.5px] text-[#a3a3a3]">{t("lead")}</p>
+
+        {loading ? (
+          <>
+            <p className="sr-only">{t("loading")}</p>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="flex animate-pulse flex-col gap-3 rounded-[10px] border border-white/12 bg-[#0a0a0a] p-6"
+                >
+                  <div className="h-[18px] w-3/5 rounded bg-[#161616]" />
+                  <div className="h-3 w-full rounded bg-[#161616]" />
+                  <div className="h-3 w-4/5 rounded bg-[#161616]" />
+                  <div className="h-3 w-2/3 rounded bg-[#161616]" />
+                </div>
+              ))}
+            </div>
+          </>
+        ) : error ? (
+          <div className="mx-auto max-w-[560px] rounded-[10px] border border-white/12 bg-[#0a0a0a] p-[22px]">
+            <p className="mb-4 font-mono text-[11px] tracking-[0.12em] text-[#8a8a8a] uppercase">
+              Error
+            </p>
+            <p className="mb-[18px] text-[14.5px] text-[#a3a3a3]">
+              <strong className="mb-1 block text-[15.5px] font-semibold text-[#ededed]">
+                {t("error_title")}
+              </strong>
+              {t("error_desc")}
+            </p>
+            <button
+              type="button"
+              onClick={loadRepos}
+              className="inline-flex min-h-11 cursor-pointer items-center rounded-md border border-white/25 bg-transparent px-[18px] py-2.5 text-[14.5px] font-semibold text-[#ededed] transition-colors hover:border-[#ededed] hover:bg-[#ededed] hover:text-black"
+            >
+              {t("retry")}
+            </button>
+          </div>
         ) : (
-          <HoverEffect
-            items={items}
-            renderItem={(item) => {
-              const repo = item.payload as Repo;
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {repos.map((repo) => {
+              const featured = FEATURED_REPOS.has(repo.name);
               return (
-                <div className="flex flex-col h-full">
-                  <div className="flex items-center justify-between mb-2">
-                    <h4 className="text-zinc-100 font-bold tracking-wide text-xl flex items-center gap-2">
-                      {repo.name}
-                    </h4>
-                    <div className="flex items-center gap-2">
-                      {repo.homepageUrl && (
-                        <div
-                          onClick={(e) => {
-                            e.preventDefault();
-                            window.open(repo.homepageUrl as string, "_blank");
-                          }}
-                        >
-                          <IconExternalLink
-                            size={18}
-                            className="text-blue-500 hover:text-blue-400 transition-colors cursor-pointer"
-                          />
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                  <p className="text-zinc-400 tracking-wide leading-relaxed text-sm mb-4">
+                <article
+                  key={repo.name}
+                  className={`flex flex-col gap-2.5 rounded-[10px] border bg-[#0a0a0a] p-6 transition-colors hover:border-white/35 hover:bg-[#111111] ${
+                    featured ? "border-white/25" : "border-white/12"
+                  }`}
+                >
+                  {featured && (
+                    <p className="font-mono text-[11px] tracking-[0.12em] text-[#ededed] uppercase">
+                      <span aria-hidden="true" className="text-[#8a8a8a]">
+                        [{" "}
+                      </span>
+                      {t("featured")}
+                      <span aria-hidden="true" className="text-[#8a8a8a]">
+                        {" "}
+                        ]
+                      </span>
+                    </p>
+                  )}
+                  <h3 className="text-xl leading-snug font-semibold tracking-[-0.02em] text-[#ededed]">
+                    {repo.name}
+                  </h3>
+                  <p className="flex-1 text-[15px] text-[#a3a3a3]">
                     {repo.description || t("no_description")}
                   </p>
-
-                  <div className="mt-auto flex justify-between items-center">
-                    <div className="flex items-center gap-3">
-                      {repo.primaryLanguage?.name && (
-                        <Badge className="bg-white/10 text-gray-200 border-none">
-                          {repo.primaryLanguage?.name}
-                        </Badge>
+                  <div className="mt-0.5 flex items-center justify-between gap-3 border-t border-white/12 pt-3.5">
+                    <span className="font-mono text-[12.5px] text-[#8a8a8a] lowercase">
+                      {repo.primaryLanguage?.name}
+                    </span>
+                    <span className="flex items-center gap-4">
+                      {repo.homepageUrl && (
+                        <a
+                          href={repo.homepageUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={t("demo_aria", { name: repo.name })}
+                          className="inline-flex min-h-11 items-center gap-1.5 text-[14.5px] font-semibold text-[#ededed] hover:underline hover:underline-offset-4"
+                        >
+                          Demo
+                          <ExternalLink size={14} aria-hidden="true" />
+                        </a>
                       )}
-                      {repo.stargazerCount && repo.stargazerCount > 0 && (
-                        <span className="flex items-center gap-1 text-yellow-500 text-xs">
-                          <IconStar size={14} fill="currentColor" />
-                          {repo.stargazerCount}
-                        </span>
-                      )}
-                    </div>
-                    <div className="text-white/50 group-hover:text-white transition-colors ">
-                      <IconBrandGithub size={20} />
-                    </div>
+                      <a
+                        href={repo.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={t("github_aria", { name: repo.name })}
+                        className="inline-flex min-h-11 items-center gap-1.5 text-[14.5px] font-semibold text-[#ededed] hover:underline hover:underline-offset-4"
+                      >
+                        GitHub
+                        <ArrowUpRight size={16} aria-hidden="true" />
+                      </a>
+                    </span>
                   </div>
-                </div>
+                </article>
               );
-            }}
-          />
+            })}
+          </div>
         )}
       </div>
-    </div>
+    </section>
   );
-};
+}

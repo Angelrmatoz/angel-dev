@@ -26,10 +26,10 @@ angel-dev/
 │   │   ├── layout.tsx         # passthrough obligatorio (hay segmento [locale])
 │   │   ├── page.tsx           # redirect "/" → "/es"
 │   │   └── [locale]/
-│   │       ├── layout.tsx     # html real: fuentes Geist, NavBar, Footer, NextIntlClientProvider
+│   │       ├── layout.tsx     # html real: fuentes Geist, Footer, NextIntlClientProvider (sin header)
 │   │       └── page.tsx       # Home: hero + Experience + Projects
-│   ├── components/            # NavBar, HamburgerSideBar, HeroAside, DockMenu, Experience, Projects, Footer
-│   │   └── ui/                # componentes vendorizados (shadcn/Aceternity): timeline, 3d-card, floating-dock, etc.
+│   ├── components/            # Experience, Education, Projects, Footer (sin header por diseño)
+│   │   └── ui/                # componentes vendorizados (shadcn/Aceternity): badge, alert, card-hover-effect, etc.
 │   ├── i18n/                  # routing.ts (next-intl), request.ts
 │   ├── messages/              # en.json, es.json — mantener paridad de claves
 │   ├── lib/utils.ts           # cn() (clsx + tailwind-merge)
@@ -138,7 +138,7 @@ En Infisical, `/frontend` hoy solo trae `NEXT_PUBLIC_API_URL` (la opcional `NEXT
 - Componentes `components/ui/` son código vendorizado estilo Aceternity/shadcn: se pueden leer y adaptar, pero no asumir API upstream.
 - `next.config.ts`: `output: "standalone"` (el script `start` ejecuta `.next/standalone/server.js`). `images.remotePatterns` solo permite `cdn.jsdelivr.net` — otra imagen remota exige añadir el host.
 - Animaciones: importar desde `motion/react` (paquete `motion`), no `framer-motion`.
-- Menú móvil: `HamburgerSideBar` es un `<dialog>` modal nativo (`showModal()` vía ref, `::backdrop` y reglas en `globals.css`); no volver a divs custom con overlay manual — se pierde inert/foco/Escape gratis. Light-dismiss va por pointerdown/up fuera del panel.
+- Sin header por diseño (aprobado en OpenDesign): el layout no lleva NavBar ni menú móvil; la página abre en el hero terminal y el fondo es la cuadrícula OLED animada de `globals.css` (`body::before`, `grid-pan`). No reintroducir header/dock sin pedido expreso.
 - Bundler: **Turbopack por defecto** en dev y build (Next ≥16; sin flags `--webpack`/`--turbopack` en scripts). Verificado 2026-12-16 en Windows 11 + Docker Desktop: el watcher nativo no recibe eventos del bind mount (HMR roto), pero con `watchOptions.pollIntervalMs` (activado solo cuando `WATCHPACK_POLLING=true`, que fijan los compose dev) el cambio se aplica en ~2s. No quitar ese gate ni el env en compose dev. Ojo: correr `next build` dentro del contenedor dev con `NODE_ENV=development` rompe el prerender — el build real va por la imagen builder (sin ese env).
 - **Browser support:** Baseline Widely Available, sin polyfills. Las mejoras progresivas (`@starting-style`, contención `overscroll-behavior` en contenedores no scrolleables) degradan sin romper; no añadir feature-detects salvo que una guía lo exija.
 - Contenido del sitio (hero, experiencia, educación): vive en `messages/*.json` y debe reflejar el CV (`public/resume/*_2026.pdf`). Al actualizar experiencia: ambos idiomas, paridad de claves y orden cronológico inverso en `Experience.tsx`.
