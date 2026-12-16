@@ -6,6 +6,12 @@ const withNextIntl = createNextIntlPlugin();
 const nextConfig: NextConfig = {
   output: "standalone",
   reactStrictMode: true,
+  // HMR en Docker sobre Windows: el watcher nativo de Turbopack no recibe
+  // eventos del bind mount. Los compose dev fijan WATCHPACK_POLLING=true;
+  // fuera de Docker queda el watcher nativo (sin polling).
+  watchOptions: process.env.WATCHPACK_POLLING
+    ? { pollIntervalMs: 1000 }
+    : undefined,
 
   images: {
     remotePatterns: [
@@ -14,15 +20,6 @@ const nextConfig: NextConfig = {
         hostname: "cdn.jsdelivr.net",
       },
     ],
-  },
-  webpack: (config, { dev }) => {
-    if (dev && config && typeof config === "object") {
-      config.watchOptions = {
-        poll: 1000,
-        aggregateTimeout: 300,
-      };
-    }
-    return config;
   },
 };
 

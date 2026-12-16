@@ -30,7 +30,7 @@ export async function generateMetadata({
 
   return {
     title: t("title"),
-    description: t("role"),
+    description: t("description_1"),
     icons: {
       icon: "/icons/icon.svg",
     },
@@ -72,7 +72,7 @@ export default async function RootLayout({
       >
         <NextIntlClientProvider messages={messages}>
           <BackgroundGradientAnimation
-            containerClassName="min-h-screen w-full flex flex-col overflow-x-hidden"
+            containerClassName="min-h-dvh w-full flex flex-col overflow-x-hidden"
             className="flex-1 flex flex-col"
           >
             <header>

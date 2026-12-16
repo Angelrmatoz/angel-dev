@@ -1,3 +1,4 @@
+# Producción — solo frontend (runner standalone de Next.js + healthcheck en el Dockerfile).
 services:
   frontend:
     image: frontend-prod:latest
@@ -5,9 +6,14 @@ services:
       context: .
       dockerfile: Dockerfile
       target: runner
+      args:
+        # NEXT_PUBLIC_* se inlinean en el bundle durante el build (no en runtime).
+        # Definirlas en frontend/.env o en el entorno del shell antes de `docker compose up --build`.
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-}
+        NEXT_PUBLIC_API_VERCEL_URL: ${NEXT_PUBLIC_API_VERCEL_URL:-}
     container_name: portfolio-frontend-prod
-    restart: always
+    restart: unless-stopped
     ports:
       - "3000:3000"
     environment:
-      - NODE_ENV=production
+      NODE_ENV: production

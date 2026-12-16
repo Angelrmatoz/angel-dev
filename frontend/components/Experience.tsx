@@ -10,6 +10,77 @@ export const Experience = () => {
 
   const experienceData = [
     {
+      title: t("solvex_role"),
+      date: t("solvex_date"),
+      content: (
+        <div key="exp-solvex">
+          <p className="text-gray-200 text-xs md:text-sm font-normal mb-4">
+            {t.rich("solvex_desc", {
+              b: (chunks) => <b>{chunks}</b>,
+            })}
+          </p>
+          <div className="flex flex-wrap gap-2 mb-4">
+            <Image
+              className="h-8 w-8 object-contain"
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
+              alt="Java"
+              width={32}
+              height={32}
+            />
+            <Image
+              className="h-8 w-8 object-contain"
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg"
+              alt="Spring Boot"
+              width={32}
+              height={32}
+            />
+            <Image
+              className="h-8 w-8 object-contain"
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angularjs/angularjs-original.svg"
+              alt="Angular"
+              width={32}
+              height={32}
+            />
+            <Image
+              className="h-8 w-8 object-contain"
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-plain.svg"
+              alt="TypeScript"
+              width={32}
+              height={32}
+            />
+            <Image
+              className="h-8 w-8 object-contain"
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sass/sass-original.svg"
+              alt="SCSS"
+              width={32}
+              height={32}
+            />
+            <Image
+              className="h-8 w-8 object-contain"
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vuejs/vuejs-original.svg"
+              alt="Vue.js"
+              width={32}
+              height={32}
+            />
+            <Image
+              className="h-8 w-8 object-contain"
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg"
+              alt="Vite"
+              width={32}
+              height={32}
+            />
+            <Image
+              className="h-8 w-8 object-contain"
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg"
+              alt=".NET Core"
+              width={32}
+              height={32}
+            />
+          </div>
+        </div>
+      ),
+    },
+    {
       title: t("property_role"),
       date: t("property_date"),
       content: (
@@ -126,10 +197,14 @@ export const Experience = () => {
       content: (
         <div key="exp-dga">
           <p className="text-gray-200 text-xs md:text-sm font-normal mb-4">
-            {t("dga_desc_1")}
+            {t.rich("dga_desc_1", {
+              b: (chunks) => <b>{chunks}</b>,
+            })}
           </p>
           <p className="text-gray-200 text-xs md:text-sm font-normal mb-4">
-            {t("dga_desc_2")}
+            {t.rich("dga_desc_2", {
+              b: (chunks) => <b>{chunks}</b>,
+            })}
           </p>
 
           <div className="flex flex-wrap gap-2">
@@ -163,8 +238,8 @@ export const Experience = () => {
             />
             <Image
               className="h-8 w-8 object-contain"
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redux/redux-original.svg"
-              alt="Redux"
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg"
+              alt=".NET Core"
               width={32}
               height={32}
             />
@@ -193,42 +268,6 @@ export const Experience = () => {
               className="h-8 w-8 object-contain"
               src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
               alt="Git"
-              width={32}
-              height={32}
-            />
-          </div>
-        </div>
-      ),
-    },
-    {
-      title: t("outlier_role"),
-      date: t("outlier_date"),
-      content: (
-        <div key="exp-outlier">
-          <p className="text-gray-200 text-xs md:text-sm font-normal mb-4">
-            {t.rich("outlier_desc", {
-              b: (chunks) => <b>{chunks}</b>,
-            })}
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <Image
-              className="h-8 w-8 object-contain"
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-plain.svg"
-              alt="JavaScript"
-              width={32}
-              height={32}
-            />
-            <Image
-              className="h-8 w-8 object-contain"
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-plain.svg"
-              alt="TypeScript"
-              width={32}
-              height={32}
-            />
-            <Image
-              className="h-8 w-8 object-contain"
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg"
-              alt="Node.js"
               width={32}
               height={32}
             />

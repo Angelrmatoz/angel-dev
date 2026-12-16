@@ -2,6 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { HeroAside } from "@/components/HeroAside";
 import { DockMenu } from "@/components/DockMenu";
 import { Experience } from "@/components/Experience";
+import { Education } from "@/components/Education";
 import { Projects } from "@/components/Projects";
 import { getTranslations } from "next-intl/server";
 
@@ -46,6 +47,8 @@ export default async function Home() {
 
         {/* Sección de Experiencia con Timeline */}
         <Experience />
+
+        <Education />
 
         <Projects />
 

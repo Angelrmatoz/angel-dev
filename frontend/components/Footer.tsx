@@ -74,7 +74,7 @@ const Footer = () => {
                     </span>
                     , <span className="text-white font-medium">GraphQL</span>,{" "}
                     <span className="text-white font-medium">
-                      Framer Motion
+                      Motion
                     </span>{" "}
                     {t("conjunction")}{" "}
                     <span className="text-white font-medium">Radix UI</span>

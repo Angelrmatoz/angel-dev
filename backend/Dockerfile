@@ -1,57 +1,46 @@
-# Stage 1: Base
+# syntax=docker/dockerfile:1
+
+# Stage 1: Base — pnpm vía Corepack (versión fijada por packageManager en package.json)
 FROM node:20-slim AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 RUN corepack enable
 WORKDIR /app
 
-# Stage 2: Development (para docker-compose.dev.yml)
+# Stage 2: Desarrollo (solo docker-compose.dev.yml / raíz — la fuente se monta por volumen)
 FROM base AS development
 ENV NODE_ENV=development
-WORKDIR /app
+COPY package.json pnpm-lock.yaml ./
+EXPOSE 3001
+# El comando lo sobrescribe compose; install al arranque sincroniza el volumen con el lockfile
+CMD ["sh", "-c", "pnpm install --frozen-lockfile && pnpm run dev"]
 
-# Crear directorio /pnpm con permisos
-RUN mkdir -p /pnpm/store && chmod -R 777 /pnpm
-
-# Limpiar cualquier build cache previo
-RUN rm -rf dist node_modules 2>/dev/null || true
-
-# Copiar solo los archivos de configuración
-COPY package.json pnpm-lock.yaml* .npmrc* ./
-
-# Exponer el puerto
-EXPOSE 9000
-
-# El comando se sobreescribe en docker-compose.dev.yml
-CMD ["sh", "-c", "pnpm install && pnpm run dev"]
-
-# Stage 3: Dependencias (Nombre: deps)
+# Stage 3: Dependencias completas (build)
 FROM base AS deps
-COPY package.json pnpm-lock.yaml* .npmrc* ./
-RUN pnpm install --frozen-lockfile --shamefully-hoist
+COPY package.json pnpm-lock.yaml ./
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
-# Stage 4: Build (Nombre: build)
+# Stage 4: Build (tsc → dist/)
 FROM base AS build
-WORKDIR /app
-# Aquí referenciamos la etapa anterior "deps"
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN pnpm run build
 
-# Stage 5: Dependencias de Producción (Nombre: prod-deps)
+# Stage 5: Dependencias de producción
 FROM base AS prod-deps
-COPY package.json pnpm-lock.yaml* .npmrc* ./
-RUN pnpm install --prod --frozen-lockfile
+COPY package.json pnpm-lock.yaml ./
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --prod --frozen-lockfile
 
-# Stage 6: Imagen Final (Producción)
-FROM base AS production
+# Stage 6: Producción — imagen runtime mínima, sin pnpm ni fuentes
+FROM node:20-slim AS production
 WORKDIR /app
 ENV NODE_ENV=production
-
-# Copiamos desde las etapas anteriores "prod-deps" y "build"
-COPY --from=prod-deps /app/node_modules ./node_modules
-COPY --from=build /app/dist ./dist
-COPY package.json ./
-
+ENV PORT=3001
+COPY --from=prod-deps --chown=node:node /app/node_modules ./node_modules
+COPY --from=build --chown=node:node /app/dist ./dist
+COPY --from=build --chown=node:node /app/package.json ./
 USER node
+EXPOSE 3001
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||3001)+'/',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({query:'{__typename}'})}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 CMD ["node", "dist/src/index.js"]

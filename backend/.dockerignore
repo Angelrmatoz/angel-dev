@@ -10,9 +10,7 @@ dist
 .gitignore
 
 # Environment and secrets
-.env
-.env.local
-.env.*.local
+.env*
 
 # Logs
 *.log

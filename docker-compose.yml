@@ -1,49 +1,38 @@
+# Producción — stack completo (frontend + backend), imágenes runtime mínimas.
+# Uso: docker compose --env-file frontend/.env up --build -d
+# Requiere backend/.env (ver backend/.env.template).
+# Para desarrollo usa docker-compose.dev.yml.
 services:
   backend:
+    image: backend-prod:latest
     build:
       context: ./backend
       dockerfile: Dockerfile
-      target: development
-    container_name: backend-dev-container
+      target: production
+    container_name: portfolio-backend-prod
+    restart: unless-stopped
     ports:
       - "${PORT:-3001}:${PORT:-3001}"
-    volumes:
-      - ./backend:/app:rw
-      - backend_dev_node_modules:/app/node_modules
-      - backend_dev_pnpm:/pnpm
     env_file:
       - ./backend/.env
     environment:
-      - NODE_ENV=development
-      - CI=true
-    command: sh -c "pnpm config set store-dir /pnpm/store && pnpm install && pnpm run dev"
+      NODE_ENV: production
+      PORT: ${PORT:-3001}
 
   frontend:
+    image: frontend-prod:latest
     build:
       context: ./frontend
       dockerfile: Dockerfile
-      target: dev
-    container_name: frontend-dev-container
+      target: runner
+      args:
+        # NEXT_PUBLIC_* se inlinean en el bundle durante el build (no en runtime).
+        # Vienen del shell o de --env-file frontend/.env; nunca son secretos.
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-}
+        NEXT_PUBLIC_API_VERCEL_URL: ${NEXT_PUBLIC_API_VERCEL_URL:-}
+    container_name: portfolio-frontend-prod
+    restart: unless-stopped
     ports:
       - "3000:3000"
-    volumes:
-      - ./frontend:/app:rw
-      - frontend_dev_node_modules:/app/node_modules
-      - frontend_dev_next:/app/.next
-      - frontend_dev_pnpm:/pnpm
     environment:
-      - NODE_ENV=development
-      - HOST=0.0.0.0
-      - PORT=3000
-      - CI=true
-      - WATCHPACK_POLLING=true
-      - CHOKIDAR_USEPOLLING=true
-      - CHOKIDAR_INTERVAL=200
-    command: sh -c "pnpm config set store-dir /pnpm/store && pnpm install && pnpm run dev"
-
-volumes:
-  backend_dev_node_modules:
-  backend_dev_pnpm:
-  frontend_dev_node_modules:
-  frontend_dev_next:
-  frontend_dev_pnpm:
+      NODE_ENV: production

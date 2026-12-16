@@ -1,3 +1,5 @@
+# Producción — solo backend (imagen runtime mínima + healthcheck en el Dockerfile).
+# Requiere .env con GITHUB_TOKEN (ver .env.template).
 services:
   backend:
     image: backend-prod:latest
@@ -6,10 +8,11 @@ services:
       dockerfile: Dockerfile
       target: production
     container_name: portfolio-backend-prod
-    restart: always
+    restart: unless-stopped
     ports:
       - "${PORT:-3001}:${PORT:-3001}"
     env_file:
       - .env
     environment:
-      - NODE_ENV=production
+      NODE_ENV: production
+      PORT: ${PORT:-3001}
