@@ -4,6 +4,8 @@
 FROM node:20-alpine AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
+# Store de pnpm en el volumen /pnpm, nunca en el bind mount (/app/.pnpm-store en el host)
+ENV npm_config_store_dir=/pnpm/store
 RUN corepack enable
 WORKDIR /app
 
