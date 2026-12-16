@@ -10,7 +10,7 @@ services:
     container_name: backend-dev-container
     init: true
     ports:
-      - "${PORT:-3001}:${PORT:-3001}"
+      - "127.0.0.1:${PORT:-3001}:${PORT:-3001}"
     volumes:
       - ./backend:/app
       - backend_dev_node_modules:/app/node_modules
@@ -30,7 +30,7 @@ services:
     container_name: frontend-dev-container
     init: true
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     volumes:
       - ./frontend:/app
       - frontend_dev_node_modules:/app/node_modules

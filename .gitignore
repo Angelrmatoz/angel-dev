@@ -4,3 +4,4 @@
 out
 gen
 securuty-audit.md
+.env*

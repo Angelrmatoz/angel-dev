@@ -13,13 +13,23 @@ const nextConfig: NextConfig = {
     ? { pollIntervalMs: 1000 }
     : undefined,
 
-  images: {
-    remotePatterns: [
+  // Headers de seguridad base (sin CSP completa: el sitio es read-only y
+  // Next inyecta scripts inline que exigirían nonce/unsafe-inline).
+  async headers() {
+    return [
       {
-        protocol: "https",
-        hostname: "cdn.jsdelivr.net",
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "DENY" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
       },
-    ],
+    ];
   },
 };
 

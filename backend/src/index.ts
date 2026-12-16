@@ -26,6 +26,7 @@ const createDevLoggingPlugin = (): ApolloServerPlugin => ({
 const server = new ApolloServer({
   typeDefs,
   resolvers,
+  introspection: process.env.NODE_ENV !== "production",
   plugins: isDev ? [createDevLoggingPlugin()] : [],
 });
 
@@ -35,6 +36,10 @@ const { url } = await startStandaloneServer(server, {
     ...(await context({ req })),
     url: req.url,
   }),
+  cors: {
+    origin: ALLOWED_ORIGIN.split(",").map((o) => o.trim()).filter(Boolean),
+    credentials: false,
+  },
   listen: { port: Number(PORT), host: "0.0.0.0" },
 } as any);
 

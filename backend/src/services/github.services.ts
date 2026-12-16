@@ -1,9 +1,16 @@
 import axios from "axios";
-import { GITHUB_TOKEN } from "../config/env.js";
+import { GITHUB_TOKEN, GITHUB_USERNAME } from "../config/env.js";
 
 const GITHUB_GRAPHQL_URL = "https://api.github.com/graphql";
 
+const assertAllowedUsername = (username: string) => {
+  if (username !== GITHUB_USERNAME) {
+    throw new Error("Error fetching data from GitHub API");
+  }
+};
+
 export const getPinnedRepos = async (username: string) => {
+  assertAllowedUsername(username);
   const query = `
     query($username: String!) {
       user(login: $username) {
@@ -40,6 +47,7 @@ export const getPinnedRepos = async (username: string) => {
         headers: {
           Authorization: `Bearer ${GITHUB_TOKEN}`,
         },
+        timeout: 10000,
       },
     );
 
@@ -53,12 +61,17 @@ export const getPinnedRepos = async (username: string) => {
       owner: node.owner?.login,
     }));
   } catch (error) {
-    console.error("GitHub Service Error:", error);
-    throw error;
+    const e = error as { response?: { status?: number }; code?: string };
+    console.error(
+      "GitHub Service Error:",
+      e?.response?.status ?? e?.code ?? "unknown",
+    );
+    throw new Error("Error fetching data from GitHub API");
   }
 };
 
 export const getRecentRepos = async (username: string) => {
+  assertAllowedUsername(username);
   const query = `
     query($username: String!) {
       user(login: $username) {
@@ -93,6 +106,7 @@ export const getRecentRepos = async (username: string) => {
         headers: {
           Authorization: `Bearer ${GITHUB_TOKEN}`,
         },
+        timeout: 10000,
       },
     );
 
@@ -106,12 +120,17 @@ export const getRecentRepos = async (username: string) => {
       owner: node.owner?.login,
     }));
   } catch (error) {
-    console.error("GitHub Service Error:", error);
-    throw error;
+    const e = error as { response?: { status?: number }; code?: string };
+    console.error(
+      "GitHub Service Error:",
+      e?.response?.status ?? e?.code ?? "unknown",
+    );
+    throw new Error("Error fetching data from GitHub API");
   }
 };
 
 export const getUserData = async (username: string) => {
+  assertAllowedUsername(username);
   const query = `
     query($username: String!) {
       user(login: $username) {
@@ -135,6 +154,7 @@ export const getUserData = async (username: string) => {
         headers: {
           Authorization: `Bearer ${GITHUB_TOKEN}`,
         },
+        timeout: 10000,
       },
     );
 
@@ -145,7 +165,11 @@ export const getUserData = async (username: string) => {
 
     return response.data.data.user;
   } catch (error) {
-    console.error("GitHub Service Error:", error);
-    throw error;
+    const e = error as { response?: { status?: number }; code?: string };
+    console.error(
+      "GitHub Service Error:",
+      e?.response?.status ?? e?.code ?? "unknown",
+    );
+    throw new Error("Error fetching data from GitHub API");
   }
 };

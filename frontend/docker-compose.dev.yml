@@ -15,7 +15,7 @@ services:
       - frontend_dev_next:/app/.next
       - frontend_dev_pnpm:/pnpm
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     environment:
       NODE_ENV: development
       # Activa watchOptions.pollIntervalMs en next.config.ts: sin polling,

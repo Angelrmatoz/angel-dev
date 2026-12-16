@@ -114,6 +114,7 @@ Backend (`backend/.env`, ver `.env.template`):
 | Var | Uso | Default en código |
 |---|---|---|
 | `GITHUB_TOKEN` | Bearer ante GitHub GraphQL (solo lectura) | sin default |
+| `GITHUB_USERNAME` | Único `username` que el proxy acepta (allowlist anti-abuso de cuota) | `Angelrmatoz` |
 | `PORT` | puerto standalone | `9000` en `env.ts` — pero scripts/Docker/Vercel dev usan **3001**; fijarlo explícito |
 | `ALLOWED_ORIGIN` | CORS, coma-separado | `http://localhost:3000` |
 

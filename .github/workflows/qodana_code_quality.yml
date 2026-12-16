@@ -14,6 +14,8 @@ on:
 
 jobs:
   qodana:
+    # PRs de forks no corren este job con permisos write: solo push y PRs del mismo repo
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
       contents: write
